@@ -1,0 +1,52 @@
+# https://www.youtube.com/watch?v=e63EBEFJkH0&t=1999s
+version: '3'
+
+services:
+  backend:
+    build:
+      context: ../Backend
+      dockerfile: Dockerfile.nginx
+    working_dir: /django/mitapi
+    command: gunicorn movierater.wsgi:application --bind 0.0.0.0:8000
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../Backend/.env
+
+  frontend:
+    build:
+      context: ../Frontend
+      dockerfile: Dockerfile.nginx
+    # env_file:
+    #     - ./Frontend/.env
+    # ports:
+    #   - "3000:3000"
+    # volumes:
+    #  - react_build:/react/build
+    # command: npm run start
+      
+  nginx:
+    image: nginx:latest
+    ports:
+      - 80:8080
+    volumes:
+      # - ./nginx/nginx-setup.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx-setup.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+      - frontend
+  
+  db:
+    image: postgres:14.0-alpine
+    restart: always 
+    volumes:
+      - ../Backend/data/postgres_data14:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_USER=hello_django
+      - POSTGRES_PASSWORD=hello_django
+      - POSTGRES_DB=hello_django_dev
+    ports:
+      - "5432:5432"
+
+volumes:
+  react_build:
