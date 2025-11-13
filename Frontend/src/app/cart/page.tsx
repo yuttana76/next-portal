@@ -39,7 +39,7 @@ const CartPage_X = () => {
 
     useEffect(() => {
             // setAppState({ loading: true });
-            const apiUrl = `http://127.0.0.1/api/testapi/`;
+            const apiUrl = `http://127.0.0.1:8000/api/testapi/`;
             fetch(apiUrl)
                 .then((data) => data.json())
                 .then((posts) => {
@@ -78,7 +78,7 @@ const CartPage_X = () => {
                         <div className="flex gap-8 pt-2">
                             {/* IMAGE */}
                             <div className="relative w-32 h-32 bg-gray-50 rounded-lg overflow-hidden">
-                                <Image src={item.images[item.selectedColor]} 
+                                <Image src={item.images?.[item.selectedColor] || "/"} 
                                     alt={item.name} fill className="object-contain"/>
                             </div>
                             {/* ITEM DETAIL */}

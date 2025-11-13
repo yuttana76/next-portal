@@ -4,7 +4,7 @@ from rest_framework_simplejwt.views import (
 )
 
 from django.urls import path
-from .views import get_notes,CustomTokenObtainPairView ,CustomTokenRefreshView,testApi,logout,is_authenticated,ClientOTPView,VerifyOTPView
+from .views import get_notes,CustomTokenObtainPairView ,CustomTokenRefreshView,testApi,testGetProducts,logout,is_authenticated,ClientOTPView,VerifyOTPView
 
 # from mitmaster.views import get_clientinfo
 from mitmaster.viewToken import cmpSubjectRequest,get_clientinfo,submitrequest,gettaxlatest,getPFreportsbycid,downloadPFreport,getShowPortReports
@@ -17,6 +17,7 @@ urlpatterns = [
     # path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 
     path('testapi/', testApi, name='testapi'),
+    path('testGetProducts/', testGetProducts, name='testGetProducts'),
 
     path('token/', CustomTokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh/', CustomTokenRefreshView.as_view(), name='token_refresh'),

@@ -2,6 +2,16 @@
 ### Client
 https://www.youtube.com/watch?v=6dvYioHX328&list=PLj-4DlPRT48laE4BY2eMEb1dvLwWXXOXT&index=1
 
+### Run fronend only
+dev /Fronend/npm run dev
+or docker-composeFront.yml
+
+### Run backend only
+use /Backend/docker-composeDev.yml
+
+### Run fronend and backend 
+use /nginx/docker-compose.nginx.yml
+
 ### Local path
 /Users/mpamdev03/projects/mpam/next-portal/client
 
@@ -21,7 +31,7 @@ https://www.youtube.com/watch?v=e63EBEFJkH0&t=1999s
 
 >docker compose -f docker-compose.nginx.yml build
 >docker compose -f docker-compose.nginx.yml up --build
->docker compose -f docker-compose.nginx.yml up --build
+docker compose -f docker-compose.nginx.yml up --build
 
 
 ### Remove images
